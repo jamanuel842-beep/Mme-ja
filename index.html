@@ -3,304 +3,604 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pour Toi ❤️</title>
-    <!-- Polices Google Fonts élégantes -->
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>You got a mail! 💌</title>
+    <!-- Balises pour un bel aperçu quand tu partages le lien sur WhatsApp -->
+    <meta property="og:title" content="you got a mail!! 💌">
+    <meta property="og:description" content="Touche l'enveloppe pour découvrir ta surprise...">
+    <meta name="theme-color" content="#350b13">
+
+    <!-- Polices Google Fonts proches du modèle -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --bg-burgundy: #350b13;
+            --bg-darker: #24060c;
+            --cream: #f4ebd9;
+            --cream-dark: #e6d7be;
+            --gold: #c9a050;
+            --text-cream: #f5ebd6;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        body {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #1a0510 0%, #3d0c24 50%, #1a0510 100%);
-            font-family: 'Poppins', sans-serif;
-            color: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            position: relative;
-            user-select: none;
+        html {
+            scroll-behavior: smooth;
         }
 
-        /* Arrière-plan de cœurs flottants */
-        #hearts-container {
+        body {
+            background-color: var(--bg-burgundy);
+            background-image: radial-gradient(circle at 50% 30%, #46101b 0%, #2a070e 100%);
+            color: var(--text-cream);
+            font-family: 'Cormorant Garamond', serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ================= ÉCRAN 1 : ENVELOPPE FERMÉE ================= */
+        #envelope-screen {
             position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #420e18 0%, #26060c 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            padding: 20px;
+        }
+
+        #envelope-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .open-me-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--text-cream);
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+            animation: pulseText 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.75; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-4px); }
+        }
+
+        .closed-envelope {
+            width: 300px;
+            height: 195px;
+            background: var(--cream);
+            position: relative;
+            border-radius: 4px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+            cursor: pointer;
+            transition: transform 0.35s ease;
+            overflow: hidden;
+        }
+
+        .closed-envelope:hover {
+            transform: scale(1.04);
+        }
+
+        /* Plis de l'enveloppe */
+        .closed-envelope::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to top right, var(--cream-dark) 49.5%, transparent 50.5%) bottom left / 50% 100% no-repeat,
+                linear-gradient(to top left, var(--cream-dark) 49.5%, transparent 50.5%) bottom right / 50% 100% no-repeat;
+            z-index: 2;
+        }
+
+        /* Rabat supérieur */
+        .envelope-flap {
+            position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 112px solid #efe3cc;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
+            z-index: 3;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+        }
+
+        .closed-envelope.opening .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Sceau de cire doré */
+        .gold-seal {
+            position: absolute;
+            top: 86px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #eed085, #b88935 70%, #8a621c 100%);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 0 6px rgba(255,255,255,0.5);
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #d4af5a;
+            transition: opacity 0.3s ease;
+        }
+
+        .gold-seal::after {
+            content: '❦';
+            color: #6e4b10;
+            font-size: 22px;
+        }
+
+        .closed-envelope.opening .gold-seal {
+            opacity: 0;
+        }
+
+        /* ================= GUIRLANDES FLEURIES LATÉRALES ================= */
+        .floral-border {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 34px;
             pointer-events: none;
+            z-index: 50;
+            background-repeat: repeat-y;
+            background-size: 34px 160px;
+            opacity: 0.92;
+        }
+
+        .floral-left {
+            left: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='160' viewBox='0 0 40 160'%3E%3Cpath d='M12 0 Q22 40 10 80 T14 160' stroke='%23233b22' stroke-width='2.5' fill='none'/%3E%3Cellipse cx='18' cy='20' rx='8' ry='4' transform='rotate(25 18 20)' fill='%232e4d2b'/%3E%3Cellipse cx='8' cy='45' rx='7' ry='3.5' transform='rotate(-30 8 45)' fill='%231f361d'/%3E%3Cellipse cx='20' cy='70' rx='8' ry='4' transform='rotate(20 20 70)' fill='%232e4d2b'/%3E%3Cellipse cx='9' cy='105' rx='8' ry='4' transform='rotate(-25 9 105)' fill='%23254023'/%3E%3Cellipse cx='19' cy='135' rx='7' ry='3.5' transform='rotate(30 19 135)' fill='%232e4d2b'/%3E%3Ccircle cx='22' cy='32' r='4.5' fill='%239e2a3b'/%3E%3Ccircle cx='10' cy='62' r='4' fill='%23d46a7e'/%3E%3Ccircle cx='21' cy='92' r='5' fill='%23851d2c'/%3E%3Ccircle cx='12' cy='122' r='4' fill='%23e8c5c8'/%3E%3Ccircle cx='20' cy='150' r='4.5' fill='%239e2a3b'/%3E%3C/svg%3E");
+        }
+
+        .floral-right {
+            right: 0;
+            transform: scaleX(-1);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='160' viewBox='0 0 40 160'%3E%3Cpath d='M12 0 Q22 40 10 80 T14 160' stroke='%23233b22' stroke-width='2.5' fill='none'/%3E%3Cellipse cx='18' cy='20' rx='8' ry='4' transform='rotate(25 18 20)' fill='%232e4d2b'/%3E%3Cellipse cx='8' cy='45' rx='7' ry='3.5' transform='rotate(-30 8 45)' fill='%231f361d'/%3E%3Cellipse cx='20' cy='70' rx='8' ry='4' transform='rotate(20 20 70)' fill='%232e4d2b'/%3E%3Cellipse cx='9' cy='105' rx='8' ry='4' transform='rotate(-25 9 105)' fill='%23254023'/%3E%3Cellipse cx='19' cy='135' rx='7' ry='3.5' transform='rotate(30 19 135)' fill='%232e4d2b'/%3E%3Ccircle cx='22' cy='32' r='4.5' fill='%239e2a3b'/%3E%3Ccircle cx='10' cy='62' r='4' fill='%23d46a7e'/%3E%3Ccircle cx='21' cy='92' r='5' fill='%23851d2c'/%3E%3Ccircle cx='12' cy='122' r='4' fill='%23e8c5c8'/%3E%3Ccircle cx='20' cy='150' r='4.5' fill='%239e2a3b'/%3E%3C/svg%3E");
+        }
+
+        /* ================= CONTENU PRINCIPAL ================= */
+        #main-content {
+            display: none;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 60px 36px 80px;
+            text-align: center;
+            animation: fadeInPage 1.1s ease forwards;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .top-subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #e6d3b3;
+            margin-bottom: 6px;
+        }
+
+        .her-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.2rem;
+            font-weight: 400;
+            color: var(--text-cream);
+            line-height: 1.1;
+            margin-bottom: 6px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .occasion-subtitle {
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #e6d3b3;
+            margin-bottom: 35px;
+        }
+
+        /* Enveloppe ouverte avec les 2 Polaroids qui sortent */
+        .open-envelope-wrapper {
+            position: relative;
+            width: 290px;
+            height: 230px;
+            margin: 30px auto 35px;
+        }
+
+        .envelope-back {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 155px;
+            background: #dfd0b4;
+            border-radius: 6px;
             z-index: 1;
         }
 
-        .floating-heart {
+        .hero-polaroids {
             position: absolute;
-            bottom: -50px;
-            color: #ff4d79;
-            animation: floatUp linear forwards;
-            opacity: 0.7;
-            filter: drop-shadow(0 0 8px rgba(255, 77, 121, 0.6));
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            z-index: 2;
         }
 
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) scale(0.8) rotate(0deg);
-                opacity: 0;
-            }
-            20% {
-                opacity: 0.8;
-            }
-            100% {
-                transform: translateY(-110vh) scale(1.3) rotate(360deg);
-                opacity: 0;
-            }
+        .mini-polaroid {
+            width: 122px;
+            background: #fff;
+            padding: 7px 7px 22px 7px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
         }
 
-        /* Carte centrale effet verre (Glassmorphism) */
-        .card {
-            position: relative;
-            z-index: 10;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 25px;
-            padding: 40px 30px;
-            width: 90%;
-            max-width: 450px;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-            transition: all 0.5s ease;
+        .mini-polaroid:first-child {
+            transform: rotate(-6deg) translateY(5px);
         }
 
-        /* Gros cœur qui bat */
-        .main-heart {
-            font-size: 70px;
+        .mini-polaroid:last-child {
+            transform: rotate(5deg) translateY(8px);
+        }
+
+        .mini-polaroid img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(25%) contrast(1.05);
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 115px;
+            background: var(--cream);
+            border-radius: 0 0 8px 8px;
+            z-index: 3;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.12);
+            clip-path: polygon(0 0, 50% 22%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* Boutons pillules translucides (I LOVE U / READ IT AGAIN) */
+        .pill-btn {
             display: inline-block;
-            animation: heartbeat 1.2s infinite;
-            filter: drop-shadow(0 0 20px #ff2a6d);
-            margin-bottom: 15px;
-            cursor: pointer;
-        }
-
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            25% { transform: scale(1.15); }
-            50% { transform: scale(1); }
-            75% { transform: scale(1.25); }
-        }
-
-        h1 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 2.8rem;
-            color: #ff7597;
-            margin-bottom: 15px;
-            text-shadow: 0 2px 10px rgba(255, 117, 151, 0.4);
-        }
-
-        .subtitle {
-            font-size: 1rem;
-            color: #f0d6de;
-            margin-bottom: 25px;
-            line-height: 1.6;
-        }
-
-        /* Zone du message caché */
-        #love-message {
-            display: none;
-            font-size: 1.05rem;
-            line-height: 1.8;
-            color: #fff;
-            margin: 20px 0;
-            min-height: 120px;
-            text-align: center;
-        }
-
-        .signature {
-            display: none;
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.8rem;
-            color: #ff7597;
-            margin-top: 15px;
-        }
-
-        /* Boutons */
-        .btn {
-            background: linear-gradient(45deg, #ff2a6d, #ff6b95);
-            border: none;
-            padding: 14px 32px;
-            color: white;
-            font-size: 1rem;
-            font-weight: 600;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(245, 235, 214, 0.25);
+            color: var(--text-cream);
+            padding: 13px 44px;
             border-radius: 50px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(255, 42, 109, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            margin: 15px 0 55px;
         }
 
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(255, 42, 109, 0.6);
+        .pill-btn:hover {
+            background: rgba(245, 235, 214, 0.2);
+            transform: translateY(-2px);
         }
 
-        .btn:active {
-            transform: scale(0.95);
+        /* ================= CADRE VIDÉO SOUVENIR ================= */
+        .video-section {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #0d0305;
+            margin: 20px auto 65px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        #btn-reply {
-            display: none;
-            margin-top: 25px;
-            background: transparent;
-            border: 2px solid #ff7597;
-            color: #ff7597;
-            box-shadow: none;
+        .video-section video,
+        .video-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
         }
 
-        #btn-reply:hover {
-            background: #ff7597;
-            color: #1a0510;
-        }
-
-        /* Cœurs au clic */
-        .click-heart {
-            position: fixed;
+        .video-overlay-caption {
+            position: absolute;
+            color: #fff;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
             pointer-events: none;
-            z-index: 100;
-            font-size: 24px;
-            animation: burst 1s ease-out forwards;
         }
 
-        @keyframes burst {
-            0% {
-                transform: translate(-50%, -50%) scale(0.5);
-                opacity: 1;
-            }
-            100% {
-                transform: translate(var(--tx), var(--ty)) scale(1.5);
-                opacity: 0;
-            }
+        .play-circle {
+            position: absolute;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(53, 11, 19, 0.75);
+            border: 1px solid rgba(255,255,255,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.3s ease;
+        }
+
+        .play-circle:hover {
+            transform: scale(1.1);
+        }
+
+        /* ================= FEUILLE DE PARCHEMIN + SCEAU CŒUR ================= */
+        .letter-wrapper {
+            position: relative;
+            margin: 50px auto 75px;
+            padding-top: 28px;
+        }
+
+        .red-heart-seal {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 58px;
+            height: 54px;
+            z-index: 10;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45));
+        }
+
+        .parchment {
+            background: #ede6d6;
+            background-image: radial-gradient(#e3dac6 1px, transparent 0);
+            background-size: 20px 20px;
+            color: #2b1d19;
+            padding: 50px 26px 42px;
+            position: relative;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+            /* Effet bords irréguliers papier déchiré */
+            clip-path: polygon(
+                0% 2%, 5% 0%, 12% 2%, 20% 0%, 30% 1.5%, 42% 0%, 55% 1.5%, 68% 0%, 80% 2%, 90% 0.5%, 100% 2%,
+                99% 15%, 100% 30%, 98.5% 50%, 100% 70%, 99% 85%, 100% 98%,
+                92% 100%, 80% 98.5%, 68% 100%, 55% 98.5%, 40% 100%, 25% 98.5%, 12% 100%, 0% 98%,
+                1% 82%, 0% 65%, 1.5% 48%, 0% 30%, 1% 14%
+            );
+        }
+
+        .parchment h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #1f1411;
+            margin-bottom: 18px;
+        }
+
+        .parchment p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.08rem;
+            line-height: 1.65;
+            color: #2e201c;
+            margin-bottom: 14px;
+        }
+
+        /* ================= GALERIE POLAROIDS ================= */
+        .gallery-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-cream);
+            margin-bottom: 35px;
+            line-height: 1.3;
+        }
+
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px 14px;
+            margin-bottom: 45px;
+        }
+
+        .polaroid-card {
+            background: #fff;
+            padding: 8px 8px 26px 8px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid-card:nth-child(odd) {
+            transform: rotate(-3.5deg) translateY(14px);
+        }
+
+        .polaroid-card:nth-child(even) {
+            transform: rotate(3deg) translateY(-6px);
+        }
+
+        .polaroid-card:hover {
+            transform: scale(1.06) rotate(0deg);
+            z-index: 20;
+        }
+
+        .polaroid-card img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            display: block;
         }
     </style>
 </head>
 <body>
 
-    <div id="hearts-container"></div>
-
-    <div class="card">
-        <div class="main-heart" onclick="explodeHearts(window.innerWidth/2, window.innerHeight/2, 20)">❤️</div>
-        
-        <!-- PERSONNALISE SON PRÉNOM ICI -->
-        <h1 id="title">Pour toi, Mon Amour</h1>
-        
-        <p class="subtitle" id="intro-text">J'ai créé cette petite page rien que pour toi. Appuie sur le bouton ci-dessous...</p>
-        
-        <div id="love-message"></div>
-        
-        <!-- PERSONNALISE TON PRÉNOM ICI -->
-        <div class="signature" id="signature">Je t'aime infiniment, Léo ❤️</div>
-
-        <button class="btn" id="btn-open" onclick="openLetter()">Ouvrir mon message 💌</button>
-        <button class="btn" id="btn-reply" onclick="bigExplosion()">Moi aussi je t'aime 💖</button>
+    <!-- ================= ÉCRAN 1 : L'ENVELOPPE ================= -->
+    <div id="envelope-screen">
+        <p class="open-me-text">open me!</p>
+        <div class="closed-envelope" id="envelope" onclick="openEnvelope()">
+            <div class="envelope-flap"></div>
+            <div class="gold-seal"></div>
+        </div>
     </div>
 
+    <!-- Guirlandes fleuries sur les côtés -->
+    <div class="floral-border floral-left"></div>
+    <div class="floral-border floral-right"></div>
+
+    <!-- ================= ÉCRAN 2 : LA PAGE DÉPLIÉE ================= -->
+    <main id="main-content">
+        <p class="top-subtitle">À LA PLUS BELLE FILLE DU MONDE !</p>
+        
+        <!-- PERSONNALISE SON PRÉNOM ICI -->
+        <h1 class="her-name">Mme Ja</h1>
+        
+        <p class="occasion-subtitle">JE T'AIME MON AMOUR</p>
+
+        <!-- Enveloppe ouverte avec 2 photos -->
+        <div class="open-envelope-wrapper">
+            <div class="envelope-back"></div>
+            <div class="hero-polaroids">
+                <div class="mini-polaroid">
+                    <!-- Remplace par le nom de ta photo ex: photo1.jpg -->
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400&q=80" alt="Nous 1">
+                </div>
+                <div class="mini-polaroid">
+                    <!-- Remplace par le nom de ta photo ex: photo2.jpg -->
+                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&q=80" alt="Nous 2">
+                </div>
+            </div>
+            <div class="envelope-front"></div>
+        </div>
+
+        <a href="#letter-section" class="pill-btn">I LOVE U</a>
+
+        <!-- Cadre Vidéo Souvenir -->
+        <div class="video-section" onclick="toggleVideo()">
+            <!-- Si tu as une vidéo souvenir dans ton dossier, remplace src="souvenir.mp4" -->
+            <video id="memory-video" loop playsinline poster="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80">
+                <!-- <source src="souvenir.mp4" type="video/mp4"> -->
+            </video>
+            <div class="play-circle" id="play-btn">▶</div>
+            <div class="video-overlay-caption">les petites choses.</div>
+        </div>
+
+        <!-- Lettre sur papier parchemin avec sceau cœur rouge -->
+        <section class="letter-wrapper" id="letter-section">
+            <!-- Sceau de cire rouge en forme de cœur -->
+            <svg class="red-heart-seal" viewBox="0 0 100 90">
+                <defs>
+                    <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#c93b4b"/>
+                        <stop offset="60%" stop-color="#8f1624"/>
+                        <stop offset="100%" stop-color="#590a13"/>
+                    </radialGradient>
+                </defs>
+                <path d="M50 85 C20 65, 2 45, 5 24 C8 8, 28 3, 42 15 C46 19, 48 22, 50 25 C52 22, 54 19, 58 15 C72 3, 92 8, 95 24 C98 45, 80 65, 50 85 Z" fill="url(#waxGrad)" stroke="#6e0e19" stroke-width="3"/>
+                <path d="M50 75 C27 59, 13 43, 15 27 C17 16, 31 12, 42 21 L50 29 L58 21 C69 12, 83 16, 85 27 C87 43, 73 59, 50 75 Z" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+            </svg>
+
+            <div class="parchment">
+                <h2>À ma personne préférée,</h2>
+                <p>
+                    Merci pour tout le bonheur, le réconfort et les rires que tu apportes dans ma vie chaque jour.
+                </p>
+                <p>
+                    T'avoir à mes côtés est vraiment l'une des plus belles choses qui me soient arrivées, et je suis reconnaissant pour chaque instant passé avec toi. Tu es ma meilleure amie, mon sourire et la personne à qui je peux tout confier. Personne ne m'a jamais aimé comme tu le fais, et personne ne le fera jamais. Je t'aime tellement, je n'imagine pas ma vie sans toi. Tu es mon cœur ! ❤️
+                </p>
+            </div>
+        </section>
+
+        <!-- Galerie Polaroids -->
+        <h2 class="gallery-title">MES PHOTOS PRÉFÉRÉES<br>DE TOI</h2>
+
+        <div class="polaroid-grid">
+            <!-- Remplace les liens src="..." par tes propres fichiers images (ex: photo1.jpg) -->
+            <div class="polaroid-card">
+                <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&q=80" alt="Photo 1">
+            </div>
+            <div class="polaroid-card">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&q=80" alt="Photo 2">
+            </div>
+            <div class="polaroid-card">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&q=80" alt="Photo 3">
+            </div>
+            <div class="polaroid-card">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Photo 4">
+            </div>
+            <div class="polaroid-card">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80" alt="Photo 5">
+            </div>
+            <div class="polaroid-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Photo 6">
+            </div>
+        </div>
+
+        <button class="pill-btn" onclick="resetEnvelope()">RELIRE DEPUIS LE DÉBUT</button>
+    </main>
+
     <script>
-        // PERSONNALISE TON MESSAGE D'AMOUR ICI
-        const messageText = "Depuis que tu es entrée dans ma vie, chaque journée est plus belle. Tu es mon sourire, ma motivation et ce qui m'est arrivé de mieux. Peu importe où je suis ou ce que je fais, mes pensées reviennent toujours vers toi. Je t'aime plus que les mots ne peuvent le dire.";
+        function openEnvelope() {
+            const env = document.getElementById('envelope');
+            const screen = document.getElementById('envelope-screen');
+            const main = document.getElementById('main-content');
 
-        const heartsContainer = document.getElementById('hearts-container');
-        const heartSymbols = ['❤️', '💖', '💕', '💗', '💓', '✨'];
-
-        // Génère des cœurs qui montent en continu
-        function createFloatingHeart() {
-            const heart = document.createElement('div');
-            heart.classList.add('floating-heart');
-            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-            
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
-            
-            const duration = Math.random() * 4 + 4; // entre 4 et 8 secondes
-            heart.style.animationDuration = duration + 's';
-            
-            heartsContainer.appendChild(heart);
+            env.classList.add('opening');
 
             setTimeout(() => {
-                heart.remove();
-            }, duration * 1000);
+                screen.classList.add('hidden');
+                main.style.display = 'block';
+                window.scrollTo(0, 0);
+            }, 650);
         }
 
-        setInterval(createFloatingHeart, 350);
+        function resetEnvelope() {
+            const env = document.getElementById('envelope');
+            const screen = document.getElementById('envelope-screen');
+            const main = document.getElementById('main-content');
 
-        // Fonction effet machine à écrire
-        function typeWriter(text, i, fnCallback) {
-            if (i < text.length) {
-                document.getElementById("love-message").innerHTML = text.substring(0, i+1) + '<span aria-hidden="true">|</span>';
-                setTimeout(function() {
-                    typeWriter(text, i + 1, fnCallback)
-                }, 40); // Vitesse d'écriture
-            } else if (typeof fnCallback == 'function') {
-                document.getElementById("love-message").innerHTML = text;
-                setTimeout(fnCallback, 500);
-            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                env.classList.remove('opening');
+                main.style.display = 'none';
+                screen.classList.remove('hidden');
+            }, 400);
         }
 
-        // Ouverture du message
-        function openLetter() {
-            document.getElementById('btn-open').style.display = 'none';
-            document.getElementById('intro-text').style.display = 'none';
-            document.getElementById('love-message').style.display = 'block';
-            
-            bigExplosion();
+        function toggleVideo() {
+            const vid = document.getElementById('memory-video');
+            const btn = document.getElementById('play-btn');
+            if (!vid.querySelector('source')) return; // Ne fait rien si aucune vidéo locale n'est ajoutée
 
-            typeWriter(messageText, 0, function() {
-                document.getElementById('signature').style.display = 'block';
-                document.getElementById('btn-reply').style.display = 'inline-block';
-            });
-        }
-
-        // Explosion de cœurs au clic n'importe où sur l'écran
-        document.addEventListener('click', function(e) {
-            explodeHearts(e.clientX, e.clientY, 8);
-        });
-
-        function explodeHearts(x, y, count) {
-            for (let i = 0; i < count; i++) {
-                const heart = document.createElement('div');
-                heart.classList.add('click-heart');
-                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-                heart.style.left = x + 'px';
-                heart.style.top = y + 'px';
-
-                // Direction aléatoire
-                const angle = Math.random() * Math.PI * 2;
-                const distance = Math.random() * 120 + 40;
-                const tx = Math.cos(angle) * distance + 'px';
-                const ty = Math.sin(angle) * distance + 'px';
-
-                heart.style.setProperty('--tx', tx);
-                heart.style.setProperty('--ty', ty);
-
-                document.body.appendChild(heart);
-
-                setTimeout(() => {
-                    heart.remove();
-                }, 1000);
-            }
-        }
-
-        // Grosse pluie d'explosion quand elle clique sur "Moi aussi je t'aime"
-        function bigExplosion() {
-            for (let i = 0; i < 6; i++) {
-                setTimeout(() => {
-                    const rx = Math.random() * window.innerWidth;
-                    const ry = Math.random() * window.innerHeight;
-                    explodeHearts(rx, ry, 15);
-                }, i * 200);
+            if (vid.paused) {
+                vid.play();
+                btn.style.opacity = '0';
+            } else {
+                vid.pause();
+                btn.style.opacity = '1';
             }
         }
     </script>
