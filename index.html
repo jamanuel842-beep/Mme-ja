@@ -309,34 +309,41 @@
         }
 
         /* ================= CADRE VIDÉO SOUVENIR ================= */
+        .video-wrapper {
+            margin: 20px auto 65px;
+        }
+
         .video-section {
             position: relative;
             width: 100%;
             aspect-ratio: 1 / 1;
             background: #0d0305;
-            margin: 20px auto 65px;
             overflow: hidden;
             box-shadow: 0 15px 35px rgba(0,0,0,0.5);
             display: flex;
             align-items: center;
             justify-content: center;
+            cursor: pointer;
         }
 
-        .video-section video,
-        .video-section img {
+        .video-section video {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.85;
+            opacity: 0.9;
         }
 
         .video-overlay-caption {
             position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
             color: #fff;
             font-size: 1rem;
             letter-spacing: 0.5px;
             text-shadow: 0 2px 8px rgba(0,0,0,0.9);
             pointer-events: none;
+            white-space: nowrap;
         }
 
         .play-circle {
@@ -351,12 +358,41 @@
             justify-content: center;
             color: #fff;
             font-size: 18px;
-            cursor: pointer;
             transition: transform 0.2s ease, opacity 0.3s ease;
         }
 
         .play-circle:hover {
             transform: scale(1.1);
+        }
+
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .video-nav-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(245, 235, 214, 0.25);
+            color: var(--text-cream);
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.25s ease;
+        }
+
+        .video-nav-btn:hover {
+            background: rgba(245, 235, 214, 0.2);
+        }
+
+        .video-counter {
+            font-size: 0.9rem;
+            color: #e6d3b3;
         }
 
         /* ================= FEUILLE DE PARCHEMIN + SCEAU CŒUR ================= */
@@ -385,7 +421,6 @@
             padding: 50px 26px 42px;
             position: relative;
             box-shadow: 0 18px 40px rgba(0,0,0,0.55);
-            /* Effet bords irréguliers papier déchiré */
             clip-path: polygon(
                 0% 2%, 5% 0%, 12% 2%, 20% 0%, 30% 1.5%, 42% 0%, 55% 1.5%, 68% 0%, 80% 2%, 90% 0.5%, 100% 2%,
                 99% 15%, 100% 30%, 98.5% 50%, 100% 70%, 99% 85%, 100% 98%,
@@ -474,23 +509,18 @@
     <!-- ================= ÉCRAN 2 : LA PAGE DÉPLIÉE ================= -->
     <main id="main-content">
         <p class="top-subtitle">À ma reine 👑</p>
-        
-        <!-- PERSONNALISE SON PRÉNOM ICI -->
         <h1 class="her-name">Mme Ja ❤️</h1>
-        
-        <p class="occasion-subtitle">Je t'aime mon petit miracl❤️💋 </p>
+        <p class="occasion-subtitle">Je t'aime mon petit miracl❤️💋</p>
 
         <!-- Enveloppe ouverte avec 2 photos -->
         <div class="open-envelope-wrapper">
             <div class="envelope-back"></div>
             <div class="hero-polaroids">
                 <div class="mini-polaroid">
-                    <!-- Remplace par le nom de ta photo ex: photo1.jpg -->
-                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400&q=80" alt="Nous 1">
+                    <img src="Photo1.jpeg" alt="Nous 1">
                 </div>
                 <div class="mini-polaroid">
-                    <!-- Remplace par le nom de ta photo ex: photo2.jpg -->
-                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&q=80" alt="Nous 2">
+                    <img src="Photo2.jpeg" alt="Nous 2">
                 </div>
             </div>
             <div class="envelope-front"></div>
@@ -498,19 +528,22 @@
 
         <a href="#letter-section" class="pill-btn">I LOVE U</a>
 
-        <!-- Cadre Vidéo Souvenir -->
-        <div class="video-section" onclick="toggleVideo()">
-            <!-- Si tu as une vidéo souvenir dans ton dossier, remplace src="souvenir.mp4" -->
-            <video id="memory-video" loop playsinline poster="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80">
-                <!-- <source src="souvenir.mp4" type="video/mp4"> -->
-            </video>
-            <div class="play-circle" id="play-btn">▶</div>
-            <div class="video-overlay-caption">les petites choses.</div>
+        <!-- Cadre Vidéo Souvenir (sans son) -->
+        <div class="video-wrapper">
+            <div class="video-section" onclick="toggleVideo()">
+                <video id="memory-video" src="VID1.mp4" poster="Photo3.jpeg" muted loop playsinline disablePictureInPicture></video>
+                <div class="play-circle" id="play-btn">▶</div>
+                <div class="video-overlay-caption">les petites choses.</div>
+            </div>
+            <div class="video-controls">
+                <button type="button" class="video-nav-btn" onclick="changeVideo(-1)">◀ Préc.</button>
+                <span class="video-counter" id="video-counter">Vidéo 1 / 3</span>
+                <button type="button" class="video-nav-btn" onclick="changeVideo(1)">Suiv. ▶</button>
+            </div>
         </div>
 
         <!-- Lettre sur papier parchemin avec sceau cœur rouge -->
         <section class="letter-wrapper" id="letter-section">
-            <!-- Sceau de cire rouge en forme de cœur -->
             <svg class="red-heart-seal" viewBox="0 0 100 90">
                 <defs>
                     <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
@@ -538,31 +571,31 @@
         <h2 class="gallery-title">MES PHOTOS PRÉFÉRÉES<br>DE TOI</h2>
 
         <div class="polaroid-grid">
-            <!-- Remplace les liens src="..." par tes propres fichiers images (ex: photo1.jpg) -->
-            <div class="polaroid-card">
-                <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&q=80" alt="Photo 1">
-            </div>
-            <div class="polaroid-card">
-                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&q=80" alt="Photo 2">
-            </div>
-            <div class="polaroid-card">
-                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&q=80" alt="Photo 3">
-            </div>
-            <div class="polaroid-card">
-                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Photo 4">
-            </div>
-            <div class="polaroid-card">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80" alt="Photo 5">
-            </div>
-            <div class="polaroid-card">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Photo 6">
-            </div>
+            <div class="polaroid-card"><img src="Photo2.jpeg" alt="Photo 1"></div>
+            <div class="polaroid-card"><img src="Photo3.jpeg" alt="Photo 2"></div>
+            <div class="polaroid-card"><img src="Photo4.jpeg" alt="Photo 3"></div>
+            <div class="polaroid-card"><img src="Photo5.jpeg" alt="Photo 4"></div>
+            <div class="polaroid-card"><img src="Photo6.jpeg" alt="Photo 5"></div>
+            <div class="polaroid-card"><img src="Photo7.jpeg" alt="Photo 6"></div>
         </div>
 
         <button class="pill-btn" onclick="resetEnvelope()">RELIRE DEPUIS LE DÉBUT</button>
     </main>
 
     <script>
+        const playlist = [
+            { src: "VID1.mp4", poster: "Photo3.jpeg" },
+            { src: "VID2.mp4", poster: "Photo4.jpeg" },
+            { src: "VID3.mp4", poster: "Photo5.jpeg" }
+        ];
+        let currentVideoIndex = 0;
+
+        function forceMute(videoEl) {
+            videoEl.muted = true;
+            videoEl.defaultMuted = true;
+            videoEl.volume = 0;
+        }
+
         function openEnvelope() {
             const env = document.getElementById('envelope');
             const screen = document.getElementById('envelope-screen');
@@ -581,6 +614,11 @@
             const env = document.getElementById('envelope');
             const screen = document.getElementById('envelope-screen');
             const main = document.getElementById('main-content');
+            const vid = document.getElementById('memory-video');
+            const btn = document.getElementById('play-btn');
+
+            vid.pause();
+            btn.style.opacity = '1';
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
             setTimeout(() => {
@@ -593,7 +631,7 @@
         function toggleVideo() {
             const vid = document.getElementById('memory-video');
             const btn = document.getElementById('play-btn');
-            if (!vid.querySelector('source')) return; // Ne fait rien si aucune vidéo locale n'est ajoutée
+            forceMute(vid);
 
             if (vid.paused) {
                 vid.play();
@@ -603,6 +641,27 @@
                 btn.style.opacity = '1';
             }
         }
+
+        function changeVideo(direction) {
+            const vid = document.getElementById('memory-video');
+            const btn = document.getElementById('play-btn');
+            const counter = document.getElementById('video-counter');
+
+            currentVideoIndex = (currentVideoIndex + direction + playlist.length) % playlist.length;
+            const item = playlist[currentVideoIndex];
+
+            vid.pause();
+            vid.src = item.src;
+            vid.poster = item.poster;
+            forceMute(vid);
+            vid.load();
+            btn.style.opacity = '1';
+            counter.textContent = `Vidéo ${currentVideoIndex + 1} / ${playlist.length}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            forceMute(document.getElementById('memory-video'));
+        });
     </script>
 </body>
 </html>
