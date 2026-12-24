@@ -537,7 +537,7 @@
             </div>
             <div class="video-controls">
                 <button type="button" class="video-nav-btn" onclick="changeVideo(-1)">◀ Préc.</button>
-                <span class="video-counter" id="video-counter">Vidéo 1 / 3</span>
+                <span class="video-counter" id="video-counter">Vidéo 1 / 7</span>
                 <button type="button" class="video-nav-btn" onclick="changeVideo(1)">Suiv. ▶</button>
             </div>
         </div>
@@ -586,7 +586,11 @@
         const playlist = [
             { src: "VID1.mp4", poster: "Photo3.jpeg" },
             { src: "VID2.mp4", poster: "Photo4.jpeg" },
-            { src: "VID3.mp4", poster: "Photo5.jpeg" }
+            { src: "VID3.mp4", poster: "Photo5.jpeg" },
+            { src: "VID4.mp4", poster: "Photo6.jpeg" },
+            { src: "VID5.mp4", poster: "Photo7.jpeg" },
+            { src: "VID6.mp4", poster: "Photo1.jpeg" },
+            { src: "VID7.mp4", poster: "Photo2.jpeg" }
         ];
         let currentVideoIndex = 0;
 
@@ -665,3 +669,12 @@
     </script>
 </body>
 </html>
+```[cite: 5]
+
+### Dernière étape pour mettre en ligne
+1. Enregistre **`index.html`** (`Ctrl + S`) dans VS Code.
+2. Dans le terminal VS Code, pousse tes fichiers sur GitHub :
+   ```bash
+   git add .
+   git commit -m "Mise à jour avec VID1 à VID7"
+   git push
