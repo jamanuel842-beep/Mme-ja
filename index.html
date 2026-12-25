@@ -149,7 +149,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Couleurs échangées : Prune en haut, Sable sur la lettre */
         .top-banner {
             background: var(--plum);
             padding: 42px 18px 54px;
@@ -255,7 +254,6 @@
             display: block;
         }
 
-        /* Permet d'afficher la dernière vidéo (VID8.mp4) en entier sans la couper */
         .media-frame.video-contain {
             aspect-ratio: auto;
             background: #140d10;
@@ -400,7 +398,7 @@
                 <!-- 4. Vidéo 6 -->
                 <article class="media-card">
                     <div class="media-frame">
-                        <video src="VID6.mp4" controls muted playsinline preload="metadata"></video>
+                        <video src="VID6.mp4" autoplay loop muted playsinline preload="auto"></video>
                     </div>
                     <!-- Remplace le texte ci-dessous par ton message -->
                     <p class="item-caption">&nbsp;</p>
@@ -409,7 +407,7 @@
                 <!-- 5. Vidéo 2 -->
                 <article class="media-card">
                     <div class="media-frame">
-                        <video src="VID2.mp4" controls muted playsinline preload="metadata"></video>
+                        <video src="VID2.mp4" autoplay loop muted playsinline preload="auto"></video>
                     </div>
                     <!-- Remplace le texte ci-dessous par ton message -->
                     <p class="item-caption">&nbsp;</p>
@@ -427,7 +425,7 @@
                 <!-- 7. Vidéo 3 -->
                 <article class="media-card">
                     <div class="media-frame">
-                        <video src="VID3.mp4" controls muted playsinline preload="metadata"></video>
+                        <video src="VID3.mp4" autoplay loop muted playsinline preload="auto"></video>
                     </div>
                     <!-- Remplace le texte ci-dessous par ton message -->
                     <p class="item-caption">&nbsp;</p>
@@ -436,7 +434,7 @@
                 <!-- 8. Vidéo 7 -->
                 <article class="media-card">
                     <div class="media-frame">
-                        <video src="VID7.mp4" controls muted playsinline preload="metadata"></video>
+                        <video src="VID7.mp4" autoplay loop muted playsinline preload="auto"></video>
                     </div>
                     <!-- Remplace le texte ci-dessous par ton message -->
                     <p class="item-caption">&nbsp;</p>
@@ -445,7 +443,7 @@
                 <!-- 9. Vidéo 9 -->
                 <article class="media-card">
                     <div class="media-frame">
-                        <video src="VID9.mp4" controls muted playsinline preload="metadata"></video>
+                        <video src="VID9.mp4" autoplay loop muted playsinline preload="auto"></video>
                     </div>
                     <!-- Remplace le texte ci-dessous par ton message -->
                     <p class="item-caption">&nbsp;</p>
@@ -478,10 +476,10 @@
                     <p class="item-caption">&nbsp;</p>
                 </article>
 
-                <!-- 13. Vidéo 8 (cadrée en entier) -->
+                <!-- 13. Vidéo 8 -->
                 <article class="media-card">
                     <div class="media-frame video-contain">
-                        <video src="VID8.mp4" controls muted playsinline preload="metadata"></video>
+                        <video src="VID8.mp4" autoplay loop muted playsinline preload="auto"></video>
                     </div>
                     <!-- Remplace le texte ci-dessous par ton message -->
                     <p class="item-caption">&nbsp;</p>
@@ -500,11 +498,16 @@
     </main>
 
     <script>
-        function enforceMutedVideos() {
+        function startAllVideos() {
             document.querySelectorAll('video').forEach((vid) => {
                 vid.muted = true;
                 vid.defaultMuted = true;
                 vid.volume = 0;
+                vid.loop = true;
+                const playPromise = vid.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {});
+                }
             });
         }
 
@@ -518,6 +521,7 @@
                 screen.classList.add('hidden');
                 main.style.display = 'block';
                 window.scrollTo(0, 0);
+                startAllVideos();
             }, 580);
         }
 
@@ -526,7 +530,6 @@
             const screen = document.getElementById('envelope-screen');
             const main = document.getElementById('main-content');
 
-            document.querySelectorAll('video').forEach((vid) => vid.pause());
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
             setTimeout(() => {
@@ -537,9 +540,12 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            enforceMutedVideos();
+            startAllVideos();
             document.querySelectorAll('video').forEach((vid) => {
-                vid.addEventListener('play', () => enforceMutedVideos());
+                vid.addEventListener('ended', () => {
+                    vid.currentTime = 0;
+                    vid.play().catch(() => {});
+                });
             });
         });
     </script>
