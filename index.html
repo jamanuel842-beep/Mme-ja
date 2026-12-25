@@ -6,7 +6,7 @@
     <title>You got a mail! 💌</title>
     <meta property="og:title" content="you got a mail!! 💌">
     <meta property="og:description" content="Touche l'enveloppe pour découvrir ta surprise...">
-    <meta name="theme-color" content="#c3a483">
+    <meta name="theme-color" content="#513842">
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
@@ -44,7 +44,7 @@
         #envelope-screen {
             position: fixed;
             inset: 0;
-            background: linear-gradient(180deg, var(--sand) 0%, var(--sand) 52%, var(--cream-bg) 52%, var(--cream-bg) 100%);
+            background: linear-gradient(180deg, var(--plum) 0%, var(--plum) 52%, var(--cream-bg) 52%, var(--cream-bg) 100%);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -64,7 +64,7 @@
             font-family: 'Playfair Display', serif;
             font-size: clamp(1.7rem, 5vw, 2.4rem);
             letter-spacing: 3px;
-            color: var(--plum);
+            color: var(--cream-card);
             margin-bottom: 22px;
             text-align: center;
         }
@@ -72,7 +72,7 @@
         .closed-envelope {
             width: min(300px, 84vw);
             height: 192px;
-            background: var(--plum);
+            background: var(--sand);
             position: relative;
             border-radius: 6px;
             box-shadow: 0 22px 45px rgba(56, 37, 45, 0.28);
@@ -90,8 +90,8 @@
             position: absolute;
             inset: 0;
             background:
-                linear-gradient(to top right, #432d36 49.5%, transparent 50.5%) bottom left / 50% 100% no-repeat,
-                linear-gradient(to top left, #432d36 49.5%, transparent 50.5%) bottom right / 50% 100% no-repeat;
+                linear-gradient(to top right, var(--sand-dark) 49.5%, transparent 50.5%) bottom left / 50% 100% no-repeat,
+                linear-gradient(to top left, var(--sand-dark) 49.5%, transparent 50.5%) bottom right / 50% 100% no-repeat;
             z-index: 2;
         }
 
@@ -101,7 +101,7 @@
             left: 0;
             width: 100%;
             height: 112px;
-            background: #634652;
+            background: #cfb293;
             clip-path: polygon(0 0, 50% 100%, 100% 0);
             z-index: 3;
             transform-origin: top;
@@ -120,8 +120,8 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: var(--cream-card);
-            color: var(--plum);
+            background: var(--plum);
+            color: var(--cream-card);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -149,8 +149,9 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Couleurs échangées : Prune en haut, Sable sur la lettre */
         .top-banner {
-            background: var(--sand);
+            background: var(--plum);
             padding: 42px 18px 54px;
             text-align: center;
             color: var(--cream-card);
@@ -177,7 +178,7 @@
         }
 
         .letter-section {
-            background: var(--plum);
+            background: var(--sand);
             padding: 36px 18px 46px;
         }
 
@@ -188,7 +189,7 @@
             color: var(--ink);
             padding: 30px 24px;
             border-radius: 8px;
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.26);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
         }
 
         .letter-sheet h2 {
@@ -254,6 +255,18 @@
             display: block;
         }
 
+        /* Permet d'afficher la dernière vidéo (VID8.mp4) en entier sans la couper */
+        .media-frame.video-contain {
+            aspect-ratio: auto;
+            background: #140d10;
+        }
+
+        .media-frame.video-contain video {
+            height: auto;
+            max-height: 75vh;
+            object-fit: contain;
+        }
+
         .item-caption {
             margin-top: 12px;
             padding-top: 10px;
@@ -288,13 +301,14 @@
         }
 
         .replay-btn {
-            background: var(--plum);
-            color: var(--cream-card);
+            background: var(--sand);
+            color: var(--plum-dark);
             border: none;
             border-radius: 999px;
             padding: 10px 24px;
             font-family: 'Cormorant Garamond', serif;
             font-size: 0.95rem;
+            font-weight: 600;
             letter-spacing: 2px;
             text-transform: uppercase;
             cursor: pointer;
@@ -307,6 +321,9 @@
             }
             .media-frame {
                 aspect-ratio: 3 / 4;
+            }
+            .media-frame.video-contain {
+                aspect-ratio: auto;
             }
             .letter-sheet {
                 padding: 24px 18px;
@@ -434,16 +451,7 @@
                     <p class="item-caption">&nbsp;</p>
                 </article>
 
-                <!-- 10. Vidéo 2 -->
-                <article class="media-card">
-                    <div class="media-frame">
-                        <video src="VID2.mp4" controls muted playsinline preload="metadata"></video>
-                    </div>
-                    <!-- Remplace le texte ci-dessous par ton message -->
-                    <p class="item-caption">&nbsp;</p>
-                </article>
-
-                <!-- 11. Photo 1 -->
+                <!-- 10. Photo 1 -->
                 <article class="media-card">
                     <div class="media-frame">
                         <img src="Photo1.jpeg" alt="Photo 1">
@@ -452,7 +460,7 @@
                     <p class="item-caption">&nbsp;</p>
                 </article>
 
-                <!-- 12. Photo 7 -->
+                <!-- 11. Photo 7 -->
                 <article class="media-card">
                     <div class="media-frame">
                         <img src="Photo7.jpeg" alt="Photo 7">
@@ -461,7 +469,7 @@
                     <p class="item-caption">&nbsp;</p>
                 </article>
 
-                <!-- 13. Photo 6 -->
+                <!-- 12. Photo 6 -->
                 <article class="media-card">
                     <div class="media-frame">
                         <img src="Photo6.jpeg" alt="Photo 6">
@@ -470,9 +478,9 @@
                     <p class="item-caption">&nbsp;</p>
                 </article>
 
-                <!-- 14. Vidéo 8 -->
+                <!-- 13. Vidéo 8 (cadrée en entier) -->
                 <article class="media-card">
-                    <div class="media-frame">
+                    <div class="media-frame video-contain">
                         <video src="VID8.mp4" controls muted playsinline preload="metadata"></video>
                     </div>
                     <!-- Remplace le texte ci-dessous par ton message -->
